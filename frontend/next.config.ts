@@ -8,9 +8,12 @@ const nextConfig: NextConfig = {
       '@': path.resolve(__dirname, './'),
     },
   },
-  // Webpack config for build-time (Turbopack handles dev server)
-  webpack: (config) => {
-    config.externals.push('pino-pretty', 'lokijs', 'encoding')
+  // Webpack config for production builds (when not using Turbopack)
+  webpack: (config, { isServer }) => {
+    // Add externals for server-side only
+    if (isServer) {
+      config.externals.push('pino-pretty', 'lokijs', 'encoding')
+    }
     // Ensure path aliases work in webpack
     config.resolve.alias = {
       ...config.resolve.alias,
