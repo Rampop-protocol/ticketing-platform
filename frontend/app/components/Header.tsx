@@ -31,6 +31,9 @@ export function Header() {
             <a href="#events" className="text-gray-300 hover:text-white transition-colors font-medium">
               Events
             </a>
+            <a href="#my-tickets" className="text-gray-300 hover:text-white transition-colors font-medium">
+              My Tickets
+            </a>
           </nav>
 
           <div className="flex items-center gap-4">
@@ -41,6 +44,12 @@ export function Header() {
                     {address?.slice(0, 6)}...{address?.slice(-4)}
                   </span>
                 </div>
+                <a
+                  href="#create-event"
+                  className="px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 transition-colors"
+                >
+                  Create Event
+                </a>
                 <button
                   onClick={() => disconnect()}
                   className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
